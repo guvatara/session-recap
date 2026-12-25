@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          find scripts -name '*.js' | while read -r f; do
+            node --input-type=module --check < "$f" || { echo "синтаксис: $f"; exit 1; }
+          done
+          echo "syntax ok"
+
+      - name: Validate module.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('module.json', encoding='utf-8'))
+          for field in ('id', 'title', 'version', 'compatibility', 'authors', 'esmodules'):
+              assert d.get(field), f'нет обязательного поля: {field}'
+          for f in d['esmodules']:
+              assert os.path.exists(f), f'нет файла: {f}'
+          for p in d.get('styles', []):
+              assert os.path.exists(p), f'нет стиля: {p}'
+          print(f"ok: {d['id']} {d['version']}")
+          PY
+
+      - name: Check docs
+        run: test -f README.md && echo "docs ok"

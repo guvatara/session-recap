@@ -2,6 +2,10 @@
 
 Небольшой модуль для [Foundry VTT](https://foundryvtt.com/) (v12–14): запоминает яркие моменты сессии и по команде выводит сводку в чат. Системно-независим — работает с D&D 5e, PF2e и любыми другими системами, где бросается d20.
 
+![Foundry v12–v14](https://img.shields.io/badge/foundry-v12%20%7C%20v14-orange)
+[![CI](https://github.com/guvatara/session-recap/actions/workflows/ci.yml/badge.svg)](https://github.com/guvatara/session-recap/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/guvatara/session-recap)](https://github.com/guvatara/session-recap/releases/latest)
+
 ## Что делает
 
 - 🎯 Запоминает **натуральные 20** на d20
